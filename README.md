@@ -25,7 +25,11 @@ Dépôt de travail pour le prototype PC (simulation de vie ivoirienne en monde o
 3. **Règle de démarrage** : uniquement du blockout simple et des textes temporaires avant validation du parcours initial.
 4. **GPU intégrés** : démarrer UE5 avec les paramètres modestes, **Lumen désactivé** et **Ray Tracing désactivé**.
 
-## Pour finaliser la création du projet UE5 (sur un poste avec UE5 installé)
+## Création du projet UE5 — FAIT en J1 (08/12/2026, David)
+
+Le projet existe : **`UE5_Project/EPS_Game/`** (UE 5.9, Third Person Blueprint léger). Ouverture vérifiée sans erreur — mesures dans `Docs/J1_VERIFICATION_TECHNIQUE.md`, mode d'emploi dans `UE5_Project/README.md`. Git LFS requis avant le premier `git pull` (assets template ≈ 129 Mo).
+
+Pour recréer le projet from scratch (sur un poste avec UE5 installé) :
 1. Ouvrir **Unreal Engine 5** -> **Games** -> **Third Person** (Blueprint, *Starter Content* décoché pour rester léger, *Maximum* ou *Scalable* selon besoin).
 2. Choisir le dossier cible : `UE5_Project/` (ex. projet nommé `ProjetS1`).
 3. Copier les réglages de `Templates/UE5_Config_Leger/` dans `UE5_Project/<NomProjet>/Config/`.

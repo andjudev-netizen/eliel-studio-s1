@@ -1,4 +1,10 @@
 # Unreal Engine 5
+# Patterns non ancres : valables a toute profondeur (ex. UE5_Project/EPS_Game/Saved/)
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
 */Binaries/
 */DerivedDataCache/
 */Intermediate/
