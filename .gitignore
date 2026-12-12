@@ -1,0 +1,24 @@
+# Unreal Engine 5
+*/Binaries/
+*/DerivedDataCache/
+*/Intermediate/
+*/Saved/
+*/Build/
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.sln
+*.suo
+*.xcworkspace
+*.xcodeproj
+.vs/
+.vscode/
+.idea/
+
+# OS & temporaires
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.log
