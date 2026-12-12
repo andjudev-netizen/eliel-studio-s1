@@ -23,8 +23,8 @@
 | Élément | État | Détail |
 | --- | --- | --- |
 | Git & Git LFS | Installé et activé | `git version 2.53.0.windows.3` (`user.name`: `ANDJUI`, `user.email`: `davidandjui@gmail.com`) + `git-lfs/3.7.1` initialisé dans ce dépôt |
-| GitHub CLI (`gh`) | **Installé** | `gh version 2.106.1` installé (`C:\Program Files\GitHub CLI\gh.exe`) — authentification GitHub (`gh auth login`) requise pour créer le dépôt privé |
-| Epic Games Launcher / Unreal Engine 5 | **Installeur présent, non installé** | Aucun exécutable UE5 installé actuellement (anciens caches `4.13`, `4.27`, `5.1`, `5.2` présents dans `AppData\Local\UnrealEngine`). L'installeur `C:\Users\andju\Downloads\EpicGamesLauncherSetup-UnrealEngine.exe` (204,69 Mo) est déjà téléchargé. |
+| Dépôt privé GitHub (`gh`) | **Créé et poussé** | `gh version 2.106.1`, compte `andjudev-netizen`, dépôt privé : `https://github.com/andjudev-netizen/eliel-studio-s1` (`origin/main` à jour) |
+| Epic Games Launcher / Unreal Engine 5 | **Launcher installé (en cours), UE5 en attente** | `EpicGamesLauncher` installé et actif (PID `31372`) ; aucun moteur UE5 encore enregistré dans `LauncherInstalled.dat`. |
 
 ---
 
