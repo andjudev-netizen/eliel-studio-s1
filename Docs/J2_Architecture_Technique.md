@@ -178,6 +178,8 @@ Tous sous `UE5_Project/EPS_Game/Content/Gameplay/`, Blueprint uniquement (pas de
 |---|---|---|---|---|
 | `BPI_Interactable` | Interface Blueprint | Interaction | J3 | — |
 | `BP_NPC_Base` | Actor (implémente l'interface) | Interaction + Dialogue | J3 | Interface |
+
+> **Avance J2 (squelette testé) :** `scripts/ue5_j2_skeleton.py` (Python éditeur) a créé et sauvegardé `BP_NPC_Base` (Actor vide) + dossiers `Gameplay/Systems|UI|Data`, vérifiés par rechargement dans l'éditeur (14/12/2026, EXIT=0, 0 erreur au chargement du projet). Limite constatée : l'API Python UE 5.9 n'expose pas le type « interface » sur `BlueprintFactory` — `BPI_Interactable` sera donc créé manuellement en J3 (30 s dans l'éditeur), pas par script.
 | `WBP_InteractionPrompt` | Widget | Interaction | J3 | — |
 | `DT_Dialogues` | DataTable | Dialogue | J4 | `FDialogueChoice` (struct) |
 | `WBP_Dialogue` | Widget | Dialogue | J4 | DataTable |
