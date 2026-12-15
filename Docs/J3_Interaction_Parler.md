@@ -9,7 +9,7 @@
 
 - Personnage : `BP_ThirdPersonCharacter` du template UE 5.9 (déplacement WASD + souris, Animation Blueprint du mannequin) — projet ouvert et compilé sans erreur en J1/J2, réutilisé tel quel en J3.
 - Caméra : SpringArm + caméra Third Person du template (rotation souris, collision caméra).
-- Capture J3 : `scripts/ue5_j3_render.py` spawne le personnage et le PNJ dans `Lvl_ThirdPerson` (transitoire, niveau non sauvegardé) et rend la scène → `Docs/J2_Renders/J3_Perso_PNJ.png`.
+- Capture J3 : `scripts/ue5_j3_render.py` spawne le personnage et le PNJ dans `Lvl_ThirdPerson` (transitoire, niveau non sauvegardé) et rend la scène → `Docs/J2_Renders/J3_Perso_PNJ.png` (15/12/2026, EXIT=0 : les deux mannequins sont visibles dans le niveau ; capture du monde éditeur avec gizmos — l'API PIE asynchrone 5.9 ne démarre pas en mode commande, le rendu « jeu » se fait par Play dans l'éditeur GUI).
 - Test manuel complémentaire (2 min, dans l'éditeur ouvert) : **Play** → WASD pour bouger, souris pour tourner la caméra, Espace pour sauter. À cocher après essai : `[ ]` déplacement OK `[ ]` caméra OK.
 
 ## 2. PNJ de test — prêt (script `scripts/ue5_j3_npc_setup.py`, exécuté et vérifié)
@@ -52,6 +52,7 @@ Limite constatée et documentée : l'API Python UE 5.9 ne permet ni de créer un
 ## 4. Résultats des scripts (vérifiés le 15/12/2026)
 
 - `scripts/ue5_j3_npc_setup.py` : EXIT=0, `compile -> True`, mesh relu = `SKM_Manny_Simple`, rayon relu = 250.0, défauts relus depuis le CDO, **0 erreur Blueprint** dans le log.
+- `scripts/ue5_j3_render.py` : EXIT=0, personnage et PNJ spawnés dans le niveau, capture monde éditeur `J3_Perso_PNJ.png` (les acteurs spawnés en éditeur sont invisibles en capture PIE forcée — testé, documenté dans le script).
 - Pièges 5.9 contournés (scripts commentés) : chemins d'argument sans espaces (copie temporaire), type de pin par nom d'affichage (`Text`/`String`/`Boolean`), `delete_subobject(..., bp_context=bp)`, mesh `SKM_Manny_Simple` (et non `SK_Mannequin` qui charge un Skeleton).
 
 ## 5. Critère J3 (part David)
