@@ -19,7 +19,7 @@ Sur `UE5_Project/EPS_Game/Content/Gameplay/BP_NPC_Base.uasset` (compilé, sauveg
 | Élément | Valeur |
 |---|---|
 | Variable `NPC_DisplayName` (Text) | défaut : « Ami du BAC (PNJ test J3) » |
-| Variable `DialogueTexteFictif` (String) | défaut : « Alors, tu as trouve ton nom sur la liste ? [J3 texte fictif - a remplacer par le dialogue J4] » |
+| Variable `DialogueTexteFictif` (String) | défaut : « Alors, tu as trouvé ton nom sur la liste ? » |
 | Variable `bPromptShown` (Boolean) | false |
 | Composant `MeshPNJ` (SkeletalMeshComponent) | mesh `SKM_Manny_Simple` assigné et relu |
 | Composant `CollisionParler` (SphereComponent) | rayon 250 cm, lu en retour |

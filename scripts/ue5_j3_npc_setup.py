@@ -93,7 +93,7 @@ for handle, txt in infos():
 # --- Defauts CDO ---
 cdo = BEL.generated_class(bp).get_default_object()
 for prop, val in (("npc_display_name", "Ami du BAC (PNJ test J3)"),
-                  ("dialogue_texte_fictif", "Alors, tu as trouve ton nom sur la liste ? [J3 texte fictif - a remplacer par le dialogue J4]")):
+                  ("dialogue_texte_fictif", "Alors, tu as trouv\u00e9 ton nom sur la liste ?")):
     try:
         cdo.set_editor_property(prop, val)
         log("default " + prop + " relu=" + str(cdo.get_editor_property(prop))[:80])
