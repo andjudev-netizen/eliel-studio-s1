@@ -36,7 +36,7 @@ Après exploration de l'API (8+ passages éditeur), le câblage a été **entiè
 - Connexions : exec événement→PrintString = **True** (`find_then_pin` → `find_input_pin("execute")`) ; data variable→`InString` = **True** (`find_output_pin` → `find_input_pin("InString")`)
 - Compilation : **True, 0 erreur Blueprint** ; `BP_NPC_Base` sauvegardé
 
-Placement : `scripts/ue5_j3_place_npc.py` a posé l'instance **PNJ_Ami_J3** dans `Lvl_ThirdPerson` à (-500,-200,90) et sauvegardé le niveau OFPA (`save_dirty_packages(True,True) -> True` ; `save_current_level` renvoie False en mode commande).
+Placement : `scripts/ue5_j3_place_npc.py` a posé l'instance **PNJ_Ami_J3** dans `Lvl_ThirdPerson` et sauvegardé le niveau OFPA (`save_dirty_packages(True,True) -> True` ; `save_current_level` renvoie False en mode commande). **Bug corrigé le 15/12/2026** : la première pose (-500,-200,90) enfonçait le mannequin dans la rampe ouest ; pose finale vérifiée par rendu (`Docs/J2_Renders/J3_Placement_Check.png`) : sol plat au pied de la rampe ouest **(-950, 0, 0)**, pieds au sol, sphère `CollisionParler` remontée à z=90 (hauteur de taille).
 
 ### 3.1 Test runtime restant (David, 2 minutes dans l'éditeur ouvert)
 1. **Play** → marcher vers le mannequin au sol devant la plateforme → le texte fictif doit s'afficher en haut de l'écran (Print String).
@@ -51,7 +51,7 @@ Placement : `scripts/ue5_j3_place_npc.py` a posé l'instance **PNJ_Ami_J3** dans
 - `scripts/ue5_j3_npc_setup.py` : EXIT=0, `compile -> True`, mesh relu = `SKM_Manny_Simple`, rayon relu = 250.0, défauts relus depuis le CDO, **0 erreur Blueprint** dans le log.
 - `scripts/ue5_j3_render.py` : EXIT=0, personnage et PNJ spawnés dans le niveau, capture monde éditeur `J3_Perso_PNJ.png` (les acteurs spawnés en éditeur sont invisibles en capture PIE forcée — testé, documenté dans le script).
 - `scripts/ue5_j3_wire.py` : EXIT=0, connexions exec et data = True, `compile -> True`, 0 erreur Blueprint, graphe sauvegardé.
-- `scripts/ue5_j3_place_npc.py` : EXIT=0, PNJ_Ami_J3 spawn à (-500,-200,90), `save_dirty_packages -> True` (nouveau package externe OFPA dans le niveau).
+- `scripts/ue5_j3_place_npc.py` : EXIT=0, PNJ_Ami_J3 re-spawné à (-950,0,0) au pied de la rampe ouest (ancien package OFPA supprimé, nouveau créé), `save_dirty_packages -> True`, sphère relue à z=90 — placement vérifié visuellement (`J3_Placement_Check.png`).
 - Pièges 5.9 contournés (scripts commentés) : chemins d'argument sans espaces (copie temporaire), type de pin par nom d'affichage (`Text`/`String`/`Boolean`), `delete_subobject(..., bp_context=bp)`, mesh `SKM_Manny_Simple` (et non `SK_Mannequin` qui charge un Skeleton).
 
 ## 5. Critère J3 (part David)
