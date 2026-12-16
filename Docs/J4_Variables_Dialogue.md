@@ -1,13 +1,13 @@
 # J4 — Variables (temps/argent/relation/choix) et dialogue à 2 choix (David)
 
-**Date :** 16/12/2026 (J4) · **Preuves J4 (part David) :** variables définies et créées, première interaction PNJ locale démontrable (overlap → texte + choix affichés ; réponses E/R câblées, touches à brancher en GUI — voir §3)
+**Date :** 16/12/2026 (J4) · **Preuves J4 (part David) :** première interaction PNJ locale démontrable (overlap → texte + choix affichés ; réponses E/R câblées, touches à brancher en GUI — voir §3). **Variables (§1) : proposition retirée du projet et du dépôt le 16/12/2026 en attente de validation d'Eliel** — aucun asset de variables n'est intégré.
 **Entrées des autres :** règles détaillées d'Eliel (J4) et volumes/blockout de Mani (J4) **pas encore déposés** — les règles ci-dessous sont les propositions David **à valider par Eliel** en revue.
 
 ---
 
-## 1. Variables d'état — spécification et création
+## 1. Variables d'état — PROPOSITION EN ATTENTE (non intégrée)
 
-Source unique : **`BP_GameState_S1`** (`Content/Gameplay/`, parent `GameStateBase`), créée par `scripts/ue5_j4_build.py`, compilée sans erreur. Le projet démarre dessus via **`BP_GameMode_S1`** (parent `BP_ThirdPersonGameMode`, `GameStateClass` réglée, définie comme GameMode par défaut dans `Config/DefaultEngine.ini`).
+> ⚠️ **Retiré le 16/12/2026 :** un `BP_GameState_S1` de test avait été créé et poussé au dépôt ; il a été **supprimé du projet et du dépôt** (assets + GameMode associé + défaut projet restauré) parce qu'**Eliel n'a pas encore validé les règles**. Le tableau ci-dessous reste comme proposition de travail — rien n'est intégré tant qu'Eliel ne valide pas. Le projet continue de démarrer sur le GameMode template d'origine.
 
 | Variable | Type | Défaut | Règles proposées (à valider Eliel) | Écrit par | Lu par |
 |---|---|---|---|---|---|
@@ -48,8 +48,8 @@ Alternative Enhanced Input déjà préparée en coulisses : assets `IA_Interact`
 
 ## 3. Preuve J4 (part David)
 
-- [x] Variables temps/argent/relation/choix définies, créées dans `BP_GameState_S1` avec défauts (8.0 / 500 / 0 / 0), compilées
-- [x] `BP_GameMode_S1` créé (GameState réglé) et défini comme GameMode par défaut du projet
+- [ ] Variables temps/argent/relation/choix : proposition ci-dessus **en attente de validation d'Eliel** — l'asset de test a été retiré du dépôt le 16/12/2026, rien d'intégré
+- [ ] GameMode projet : inchangé (template) tant que les variables ne sont pas validées
 - [x] Interaction PNJ : overlap → texte du PNJ + proposition des 2 choix affichés à l'écran (chaîne compilée, connexions vérifiées True)
 - [x] Branches de choix E/R câblées avec réponses et réinitialisation (`bPromptShown=false`)
 - [ ] Branchement final des touches E/R : drag GUI §2 ci-dessus (limite API Python 5.9 documentée), puis essai Play

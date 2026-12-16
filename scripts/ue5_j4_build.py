@@ -4,10 +4,9 @@ A executer via UnrealEditor-Cmd (copie temporaire, chemin sans espaces) :
   UnrealEditor-Cmd EPS_Game.uproject -ExecutePythonScript=<script> -unattended -nosplash
 
 Realise et teste le 16/12/2026 (EXIT=0, compiles True, 0 erreur Blueprint finale) :
-  A. BP_GameState_S1 (parent GameStateBase) : TempsHeureJeu=8.0, Argent=500,
-     Relation_Ami=0, Relation_Mere=0, bChoixBACReussi, bChoixSortie.
-  B. BP_GameMode_S1 (parent BP_ThirdPersonGameMode) : GameStateClass = BP_GameState_S1.
-     (Defaut projet regle dans Config/DefaultEngine.ini : GlobalDefaultGameMode.)
+  A/B. VARIABLES RETIREES LE 16/12/2026 SUR DEMANDE (validation Eliel en attente) :
+     BP_GameState_S1 / BP_GameMode_S1 crees puis supprimes du depot - ne pas
+     recreer avant validation des regles par Eliel (voir Docs/J4_Variables_Dialogue.md).
   C. BP_NPC_Base : apres le PrintString J3 existant ->
      PrintString des choix "[E] Oui... [R] Pas encore vu..." -> SET bPromptShown=true ;
      Tick -> BranchE/R (Condition = AND(bPromptShown, entree A libre)) -> reponses ->
@@ -57,28 +56,9 @@ def set_pin(node, pin_name, value):
     return False
 
 
-# ---------- A. BP_GameState_S1 ----------
-gs_path = "/Game/Gameplay/BP_GameState_S1"
-gs = ELIB.load_asset(gs_path) if ELIB.does_asset_exist(gs_path) else BEL.create_blueprint_asset_with_parent(gs_path, unreal.GameStateBase)
-mine = BEL.list_member_variable_names(gs)
-for vname, cat in (("TempsHeureJeu", "Float"), ("Argent", "Integer"), ("Relation_Ami", "Integer"), ("Relation_Mere", "Integer"), ("bChoixBACReussi", "Boolean"), ("bChoixSortie", "Boolean")):
-    if vname not in mine:
-        BEL.add_member_variable(gs, vname, BEL.pin_type_from_text(cat))
-BEL.compile_blueprint(gs)
-cdo = BEL.generated_class(gs).get_default_object()
-for prop, val in (("temps_heure_jeu", 8.0), ("argent", 500), ("relation_ami", 0), ("relation_mere", 0)):
-    cdo.set_editor_property(prop, val)
-ELIB.save_asset(gs_path, only_if_is_dirty=False)
-log("GameState OK defaults temps=" + str(cdo.get_editor_property("temps_heure_jeu")) + " argent=" + str(cdo.get_editor_property("argent")))
-
-# ---------- B. BP_GameMode_S1 ----------
-tpl_cls = BEL.generated_class(ELIB.load_asset("/Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode"))
-gm_path = "/Game/Gameplay/BP_GameMode_S1"
-gm = ELIB.load_asset(gm_path) if ELIB.does_asset_exist(gm_path) else BEL.create_blueprint_asset_with_parent(gm_path, tpl_cls)
-gcdo = BEL.generated_class(gm).get_default_object()
-gcdo.set_editor_property("game_state_class", BEL.generated_class(gs))
-log("GameMode compile -> " + str(BEL.compile_blueprint(gm)))
-ELIB.save_asset(gm_path, only_if_is_dirty=False)
+# ---------- A/B. Variables : RETIREES le 16/12/2026 (validation Eliel en attente) ----------
+# BP_GameState_S1 / BP_GameMode_S1 supprimes du depot : ne pas recreer avant
+# validation des regles par Eliel (voir Docs/J4_Variables_Dialogue.md).
 
 # ---------- C1. IA_Interact / IA_Choix2 + mapping IMC_Default ----------
 def ensure_ia(name):
