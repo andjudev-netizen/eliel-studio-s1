@@ -1,0 +1,59 @@
+# J4 — Variables (temps/argent/relation/choix) et dialogue à 2 choix (David)
+
+**Date :** 16/12/2026 (J4) · **Preuves J4 (part David) :** variables définies et créées, première interaction PNJ locale démontrable (overlap → texte + choix affichés ; réponses E/R câblées, touches à brancher en GUI — voir §3)
+**Entrées des autres :** règles détaillées d'Eliel (J4) et volumes/blockout de Mani (J4) **pas encore déposés** — les règles ci-dessous sont les propositions David **à valider par Eliel** en revue.
+
+---
+
+## 1. Variables d'état — spécification et création
+
+Source unique : **`BP_GameState_S1`** (`Content/Gameplay/`, parent `GameStateBase`), créée par `scripts/ue5_j4_build.py`, compilée sans erreur. Le projet démarre dessus via **`BP_GameMode_S1`** (parent `BP_ThirdPersonGameMode`, `GameStateClass` réglée, définie comme GameMode par défaut dans `Config/DefaultEngine.ini`).
+
+| Variable | Type | Défaut | Règles proposées (à valider Eliel) | Écrit par | Lu par |
+|---|---|---|---|---|---|
+| `TempsHeureJeu` | Float | 8.0 | Heure fictive du jour ; avance par événements (scènes) plutôt qu'en temps réel en S1 ; bornée 0–24 | Dialogues, quêtes | Dialogues conditionnels, affichage futur |
+| `Argent` | Integer (FCFA) | 500 | Jamais négatif en S1 (plancher 0) ; montants des coûts/effets à quantifier par Eliel | Choix, futur commerce | Dialogues, commerce |
+| `Relation_Ami` | Integer | 0 | -3..+3 en S1 ; +1 par choix bienveillant, -1 par choix blessant ; impacte les répliques de retour | Choix de dialogue (J5) | Dialogues (réactions des PNJ) |
+| `Relation_Mere` | Integer | 0 | Idem, pour la mère (scènes 1-3 du synopsis) | Choix de dialogue | Dialogues |
+| `bChoixBACReussi` | Boolean | false | Posé quand le joueur « trouve son nom » (synopsis scène 1) | Interaction liste des admis | Quête d'ouverture |
+| `bChoixSortie` | Boolean | false | Choix sortir/rester du soir (scène 2) | Choix de dialogue | Quête, scène 3 |
+
+**Écart assumé vs architecture J2 §6 :** les relations sont des variables individuelles par PNJ (`Relation_Ami`, `Relation_Mere`) plutôt qu'une MapNom→int — l'API Python 5.9 ne sait pas créer de type Map par nom, et 2 PNJ suffisent en S1. Migration vers une Map = post-S1 si Eliel valide.
+
+**Accès :** tout Blueprint lit/écrit le GameState via `Get Game State` + Cast `BP_GameState_S1` (ou ses fonctions futures). Aucun système ne stocke d'état en double (règle J2).
+
+## 2. Dialogue à 2 choix du PNJ — état câblé (BP_NPC_Base)
+
+Chaîne complète créée et compilée par script (`scripts/ue5_j4_build.py`, compilations vérifiées True, 0 erreur finale) :
+
+```text
+ReceiveActorBeginOverlap
+  → PrintString « Alors, tu as trouvé ton nom sur la liste ? »   (variable DialogueTexteFictif)
+  → PrintString « [E] Oui, je suis admis !    [R] Pas encore vu... »
+  → SET bPromptShown = true
+ReceiveTick → BranchE : si (bPromptShown ET touche E) → « Ami: Super ! On fete ca ce soir ! » → SET bPromptShown=false
+ReceiveTick → BranchR : si (bPromptShown ET touche R) → « Ami: Ca va venir, courage... »      → SET bPromptShown=false
+```
+
+Bloquant équivalent GUI : les nœuds `IsInputKeyDown` (E/R) créés par script ont été **retirés** car leur pin cachée `Target` (PlayerController) refuse toute connexion via l'API Python 5.9 — limite prouvée par 6 tentatives journalisées (palette branches, sens direct/inverse, pins live). Les AND attendent donc leur entrée A.
+
+### Fin du câblage des touches (2 minutes dans l'éditeur)
+1. Ouvrir `BP_NPC_Base` → EventGraph. Tu y verras : le texte et les choix affichés à l'overlap, les 2 branches (E/R) avec un AND dont l'entrée **A** est libre.
+2. Palier **Is Input Key Down** (recherche palette) ×2 : Key = `E` pour la première, `R` pour la deuxième.
+3. Sur chaque nœud : glisser depuis le pin **Target** → choisir **Get Player Controller** dans le menu contextuel (ça crée le nœud et le branche).
+4. Brancher **Return Value** de chaque IsInputKeyDown → entrée **A** du AND correspondant (celui qui alimente la branche de la même réponse).
+5. Compile → **Play** → approche du PNJ (texte + choix affichés) → **E** = réponse « Super !… », **R** = réponse « Ca va venir… ».
+
+Alternative Enhanced Input déjà préparée en coulisses : assets `IA_Interact` (E) et `IA_Choix2` (R) créés dans `/Game/Input/Actions` et mappés dans `IMC_Default` — si Eliel préfère Enhanced Input aux InputKey, il suffira de poser les nœuds IA correspondants en GUI à la place des IsInputKeyDown.
+
+## 3. Preuve J4 (part David)
+
+- [x] Variables temps/argent/relation/choix définies, créées dans `BP_GameState_S1` avec défauts (8.0 / 500 / 0 / 0), compilées
+- [x] `BP_GameMode_S1` créé (GameState réglé) et défini comme GameMode par défaut du projet
+- [x] Interaction PNJ : overlap → texte du PNJ + proposition des 2 choix affichés à l'écran (chaîne compilée, connexions vérifiées True)
+- [x] Branches de choix E/R câblées avec réponses et réinitialisation (`bPromptShown=false`)
+- [ ] Branchement final des touches E/R : drag GUI §2 ci-dessus (limite API Python 5.9 documentée), puis essai Play
+- [ ] Règles chiffrées (§1) : validation d'Eliel attendue en revue ; effets relation +1 sur le GameState = J5
+
+## 4. Hors périmètre J4
+Widget de dialogue UMG complet, sauvegarde fichier, Cast du joueur sur l'overlap (tout overlap déclenche en v1), volumes de Mani : J5→J6 / post-S1 selon planning.
