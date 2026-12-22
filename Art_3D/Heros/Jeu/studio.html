@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babi Life · Le héros</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f4ed;background:#262629;font:14px 'Segoe UI',sans-serif;overflow:hidden}
+main{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 52%,#77777b,#434448 53%,#212224 92%)}
+main.duo{background-size:50% 100%}
+main.duo:before{content:'';position:absolute;inset:12% auto 13% 50%;border-left:1px solid #ffffff1f}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:3%;right:3%;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+header{top:3%}footer{bottom:3%;justify-content:center}
+b{font-size:16px;letter-spacing:2px;font-weight:800}b:before{content:'';display:inline-block;width:20px;height:13px;background:linear-gradient(90deg,#f08230 33%,white 33% 66%,#21935b 66%);margin-right:10px}
+nav{pointer-events:auto;display:flex;align-items:center;padding:4px;border:1px solid #ffffff24;border-radius:11px;background:#1a1b1eae}
+header nav{position:absolute;left:50%;transform:translateX(-50%)}
+button,a{font:600 14px 'Segoe UI',sans-serif;color:#f6f4ed;border:none;background:none;border-radius:7px;padding:9px 19px;cursor:pointer;text-decoration:none;pointer-events:auto}
+button:hover,a:hover{background:#ffffff20}button.on{background:#faf8f0;color:#16181a}button:disabled{opacity:.42;cursor:default}a{border:1px solid #ffffff40}
+#legende{position:fixed;bottom:10%;left:0;right:0;display:flex;pointer-events:none}
+#legende span{width:50%;text-align:center;font-size:13px;color:#eee;letter-spacing:.2px;text-shadow:0 1px 2px #000,0 1px 6px #000,0 0 3px #000}
+#chargement{position:fixed;inset:46% 0 auto;text-align:center}#legende[hidden]{display:none}
+@media(max-width:750px){header{top:12px}header nav{top:40px}b{font-size:13px}footer{flex-wrap:wrap;bottom:10px;gap:4px}button,a{font-size:12px;padding:7px 11px}#legende{bottom:110px}#legende span{font-size:11px}main.duo:before{inset:18% auto 18% 50%}}
+@media(max-height:570px){header{top:6px}footer{bottom:6px}button,a{padding:5px 8px;font-size:11px}header nav{top:0}#legende{bottom:12%}#legende span{font-size:11px}}
+</style><body>
+<main class="duo"><canvas aria-label="Comparaison 3D du personnage principal. Glisser pour tourner et utiliser la molette pour zoomer."></canvas></main>
+<header><b>BABI LIFE</b><nav aria-label="Modèle"><button data-mode="local">Animé</button><button data-mode="duo" class="on">Comparer</button><button data-mode="tripo">Tripo</button></nav><a href="Personnage/Reference.png" target="_blank" rel="noopener">Fiche ↗</a></header>
+<div id="legende"><span>Modèle local · animé</span><span>Higgsfield / Tripo · fixe</span></div>
+<footer><nav aria-label="Cadrage"><button data-view="Face">Face</button><button data-view="Profil">Profil</button><button data-view="Dos">Dos</button><button data-view="Visage">Visage</button></nav>
+<nav aria-label="Mouvement"><button id="portrait" class="on" aria-pressed="true" title="Activer ou retirer la correction du visage de Tripo">Visage ajusté</button><button id="tour">Rotation</button><button id="marche">Marcher</button></nav></footer>
+<div id="chargement" role="status">Chargement des modèles…</div>
+<script>/* JEU */</script></body></html>
