@@ -21,7 +21,7 @@ def acc(a,dtype='f',typ=None,mm=False):
  a=np.asarray(a,dtype=dtype)
  t=typ or ('VEC'+str(a.shape[1]) if a.ndim>1 else 'SCALAR')
  d=dict(bufferView=view(a.tobytes()),count=len(a),componentType={'f':5126,'H':5123,'I':5125}[dtype],type=t)
- if mm:d.update(min=a.min(0).tolist(),max=a.max(0).tolist())
+ if mm:d.update(min=np.atleast_1d(a.min(0)).tolist(),max=np.atleast_1d(a.max(0)).tolist())
  asset['accessors'].append(d);return len(asset['accessors'])-1
 asset['images']=[dict(bufferView=view((out/'Reference.png').read_bytes()),mimeType='image/png')]
 bones=[];joints=[]
