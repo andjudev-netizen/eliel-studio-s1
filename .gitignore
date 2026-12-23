@@ -5,6 +5,8 @@ DerivedDataCache/
 Intermediate/
 Saved/
 Build/
+**/Content/Developers/
+**/Content/Collections/
 */Binaries/
 */DerivedDataCache/
 */Intermediate/

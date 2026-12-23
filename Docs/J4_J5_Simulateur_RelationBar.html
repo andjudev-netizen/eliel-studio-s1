@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur J4/J5 — WBP_RelationBar &amp; BP_GameState_S1 (Eliel Poster Studio)</title>
+  <meta name="description" content="Simulateur interactif accessible reproduisant BP_GameState_S1 (49eda30), TempsHeureJeu (1 jour = 45 min réelles), Argent (3000 FCFA), les choix [E]/[R] et la barre WBP_RelationBar rouge-jaune-vert.">
+  <link rel="canonical" href="./J4_J5_Simulateur_RelationBar.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Simulateur J4/J5 - WBP_RelationBar",
+    "applicationCategory": "GameDesignTool",
+    "operatingSystem": "Web",
+    "description": "Prévisualisation interactive de la barre de relation WBP_RelationBar et de l'état BP_GameState_S1 (commit 49eda30)."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #ebf0f5;
+      --text: #15202e;
+      --muted: #425268;
+      --border: #b3c0d1;
+      --primary: #124c6b;
+      --primary-hover: #0b354d;
+      --primary-text: #ffffff;
+      --focus: #005fcc;
+      --danger: #8c0d0d;
+      --danger-bg: #fdecec;
+      --ok: #0e5a24;
+      --ok-bg: #e7f6eb;
+      --radius: 0.6rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 100%; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 0.75rem 1.25rem;
+      z-index: 1000;
+      font-weight: 700;
+      border-radius: 0 0 var(--radius) 0;
+    }
+
+    .skip-link:focus {
+      left: 0;
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    header, main, footer {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      padding: 0;
+      margin: 0.75rem 0 0;
+    }
+
+    nav a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.22rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--surface-alt);
+      padding-bottom: 0.35rem;
+    }
+
+    h3 {
+      margin: 0.9rem 0 0.45rem;
+      font-size: 1.05rem;
+    }
+
+    /* Aperçu fidèle WBP_RelationBar au-dessus du PNJ */
+    .npc-preview {
+      background: #233042;
+      color: #ffffff;
+      border-radius: 0.55rem;
+      padding: 1.25rem 1rem 1rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      border: 1px solid #16202e;
+    }
+
+    .widget-box {
+      max-width: 20rem;
+      margin: 0 auto 0.9rem;
+      background: rgba(15, 23, 35, 0.85);
+      border: 1px solid #6c7f99;
+      border-radius: 0.45rem;
+      padding: 0.6rem 0.75rem;
+    }
+
+    .widget-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0 0 0.35rem;
+      color: #ffffff;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 1.35rem;
+      background: #0f1722;
+      border: 1px solid #d2dbe6;
+      border-radius: 0.3rem;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 50%;
+      background-color: #ffcc00;
+      transition: width 180ms ease, background-color 180ms ease;
+    }
+
+    .widget-meta {
+      margin: 0.35rem 0 0;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .npc-figure {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    button {
+      font: inherit;
+      padding: 0.6rem 0.95rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--primary-text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover:not(:disabled) { background: var(--primary-hover); }
+
+    button.secondary {
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    button.secondary:hover:not(:disabled) { background: var(--surface-alt); }
+
+    button.choice-pos {
+      background: #0e5a24;
+      border-color: #0e5a24;
+      color: #ffffff;
+    }
+
+    button.choice-pos:hover:not(:disabled) { background: #0a421a; }
+
+    button.choice-neg {
+      background: #8c0d0d;
+      border-color: #8c0d0d;
+      color: #ffffff;
+    }
+
+    button.choice-neg:hover:not(:disabled) { background: #6b0909; }
+
+    button:disabled {
+      background: #e1e6ed;
+      color: #4b5563;
+      border-color: #9aa5b4;
+      cursor: not-allowed;
+    }
+
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+      gap: 0.7rem;
+    }
+
+    .state-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      padding: 0.55rem 0.7rem;
+    }
+
+    .state-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .state-val {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+
+    .live-banner {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 0.35rem 0.35rem 0;
+      margin-top: 0.75rem;
+      font-size: 0.94rem;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      padding: 0.75rem 0.9rem;
+      margin: 0;
+    }
+
+    legend {
+      font-weight: 700;
+      color: var(--primary);
+      padding: 0 0.35rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    input[type="number"] {
+      font: inherit;
+      padding: 0.4rem 0.55rem;
+      border: 1px solid #6b7a8f;
+      border-radius: 0.35rem;
+      width: 8.5rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin: 0.35rem 0 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.55rem;
+      text-align: left;
+    }
+
+    th { background: var(--surface-alt); }
+
+    .swatch {
+      display: inline-block;
+      width: 0.95rem;
+      height: 0.95rem;
+      border-radius: 0.2rem;
+      border: 1px solid #1f2937;
+      vertical-align: middle;
+      margin-right: 0.35rem;
+    }
+
+    .formula-box {
+      background: #edf2f7;
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      padding: 0.55rem 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      overflow-x: auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header>
+    <h1>Simulateur J4 / J5 — <code>WBP_RelationBar</code> &amp; <code>BP_GameState_S1</code></h1>
+    <p>Aligné sur le commit <code>49eda30</code> (<code>UE5_Project/EPS_Game/</code>) : teste l'échelle <code>−3..+3</code>, les choix <code>[E]</code> / <code>[R]</code>, le temps (<strong>1 jour = 45 min réelles</strong>) et le budget (<code>3 000 FCFA</code>).</p>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#preview-section">Aperçu WBP_RelationBar</a></li>
+        <li><a href="#gamestate-section">État BP_GameState_S1</a></li>
+        <li><a href="#table-section">Table LinearColor UE5</a></li>
+        <li><a href="#checklist-section">Checklist Designer / J5</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="layout">
+      <div>
+        <section id="preview-section" class="card" aria-labelledby="preview-heading">
+          <h2 id="preview-heading">Aperçu temps réel de <code>WBP_RelationBar</code> (z = 210 cm, <code>Space = Screen</code>)</h2>
+
+          <div class="npc-preview">
+            <div class="widget-box">
+              <p class="widget-title" id="bar-label">Relation - Ami</p>
+              <div class="bar-track" role="meter" id="bar-meter" aria-labelledby="bar-label" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="0" aria-valuetext="0 sur l'échelle -3 à +3 (50 %, jaune)">
+                <div class="bar-fill" id="bar-fill"></div>
+              </div>
+              <p class="widget-meta" id="bar-meta">Score : 0 · 50 % · Jaune — (1.00, 0.80, 0.00, 1.0)</p>
+            </div>
+            <p class="npc-figure">▲ Composant <code>BarreRelation</code> au-dessus de la tête de <code>BP_NPC_Base</code> (Ami)</p>
+          </div>
+
+          <h3>Simuler le dialogue J4 / J5 (raccourcis clavier <code>E</code> et <code>R</code> actifs)</h3>
+          <p id="dialogue-prompt"><strong>Ami :</strong> « Alors, tu as trouvé ton nom sur la liste ? »</p>
+          <div class="btn-row">
+            <button type="button" class="choice-pos" id="btn-choice-e">[E] Oui, je suis admis ! (+1 vert, bChoixBACReussi = true)</button>
+            <button type="button" class="choice-neg" id="btn-choice-r">[R] Laisse-moi tranquille (−1 rouge, texte blessant proposé)</button>
+          </div>
+
+          <h3>Tests directs des bornes <code>Clamp(-3, 3)</code></h3>
+          <div class="btn-row">
+            <button type="button" class="secondary" id="btn-minus">Debug : Relation_Ami −1</button>
+            <button type="button" class="secondary" id="btn-plus">Debug : Relation_Ami +1</button>
+            <button type="button" class="secondary" id="btn-toggle-sortie">Basculer bChoixSortie</button>
+            <button type="button" class="secondary" id="btn-reset">Réinitialiser (0 / 8.0 h / 3 000 FCFA)</button>
+          </div>
+
+          <div class="live-banner" id="live-msg" aria-live="polite" aria-atomic="true">
+            Prêt : Relation_Ami = 0 (barre jaune à 50 %), TempsHeureJeu = 08:00, Argent = 3 000 FCFA.
+          </div>
+        </section>
+
+        <section id="gamestate-section" class="card" aria-labelledby="gs-heading">
+          <h2 id="gs-heading">Variables de <code>BP_GameState_S1</code></h2>
+          <div class="state-grid">
+            <div class="state-cell">
+              <span class="state-label">TempsHeureJeu</span>
+              <span class="state-val" id="val-time">08:00 (8.00)</span>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">Argent (FCFA)</span>
+              <span class="state-val" id="val-money">3 000 FCFA</span>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">Relation_Ami</span>
+              <span class="state-val" id="val-rel-ami">0 / 3</span>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">Relation_Mere</span>
+              <span class="state-val" id="val-rel-mere">0 / 3</span>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">bChoixBACReussi</span>
+              <span class="state-val" id="val-bac">false</span>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">bChoixSortie</span>
+              <span class="state-val" id="val-sortie">false</span>
+            </div>
+          </div>
+
+          <h3>Formule UE5 recommandée (remplace les 7 <code>Branch</code>)</h3>
+          <div class="formula-box">Percent = Clamp( (ToFloat(Relation_Ami) + 3.0) / 6.0 , 0.0 , 1.0 )</div>
+
+          <div class="btn-row" style="margin-top: 0.75rem;">
+            <button type="button" class="secondary" id="btn-clock-toggle">Démarrer horloge (×60 rapide pour test)</button>
+            <button type="button" class="secondary" id="btn-clock-1h">Avancer +1 h de jeu (112,5 s réelles)</button>
+          </div>
+        </section>
+
+        <section id="table-section" class="card" aria-labelledby="table-heading">
+          <h2 id="table-heading">Correspondance exacte pour le Graph de <code>WBP_RelationBar</code></h2>
+          <table>
+            <caption class="sr-only">Table des valeurs de remplissage et couleurs LinearColor RGBA pour chaque palier de Relation_Ami</caption>
+            <thead>
+              <tr>
+                <th scope="col">Relation_Ami</th>
+                <th scope="col">Percent</th>
+                <th scope="col">Couleur</th>
+                <th scope="col">LinearColor UE5 (R, G, B, A)</th>
+              </tr>
+            </thead>
+            <tbody id="color-table-body"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <aside aria-label="Test budget et checklist UE5">
+        <section class="card" aria-labelledby="budget-heading">
+          <h2 id="budget-heading">Test <code>TrySpendArgent</code> (plancher 0)</h2>
+          <form id="spend-form" novalidate>
+            <fieldset>
+              <legend>Tester une dépense en FCFA</legend>
+              <label for="spend-amount">Montant à dépenser (FCFA)</label>
+              <input id="spend-amount" name="amount" type="number" min="1" max="10000" step="100" value="500" inputmode="numeric" required>
+              <div class="btn-row">
+                <button type="submit" class="secondary">Dépenser</button>
+              </div>
+              <p class="error-msg" id="spend-error" role="alert" hidden></p>
+            </fieldset>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="mere-heading">
+          <h2 id="mere-heading">Test <code>Relation_Mere</code> (scènes 1–3)</h2>
+          <div class="btn-row">
+            <button type="button" class="secondary" id="btn-mere-minus">Mère −1</button>
+            <button type="button" class="secondary" id="btn-mere-plus">Mère +1</button>
+          </div>
+        </section>
+
+        <section id="checklist-section" class="card" aria-labelledby="check-heading">
+          <h2 id="check-heading">Checklist rapide dans UE 5.9 (<code>EPS_Game</code>)</h2>
+          <ol>
+            <li>Ouvrir <code>UE5_Project/EPS_Game/EPS_Game.uproject</code> (ne pas confondre avec <code>CampusPrototype</code>).</li>
+            <li><code>WBP_RelationBar</code> → Designer : ajouter <strong>Text Block</strong> (« Relation - Ami ») + <strong>Progress Bar</strong> (<code>BarAmi</code>).</li>
+            <li><code>WBP_RelationBar</code> → Graph : formule linéaire <code>(r + 3) / 6</code> + couleurs ci-contre (Timer <code>0.2 s</code> ou <code>OnRelationChanged</code>).</li>
+            <li><code>BP_NPC_Base</code> → <code>BarreRelation</code> : régler <strong>Space = Screen</strong>.</li>
+            <li><code>BP_NPC_Base</code> → EventGraph : vérifier <strong><code>BranchE (else) → BranchR</code></strong> + brancher les 2 <code>IsInputKeyDown</code> (<code>E</code>/<code>R</code>).</li>
+            <li>En J5 : appeler <code>AddRelationAmi(+1)</code> / <code>AddRelationAmi(-1)</code> et <code>bChoixBACReussi = true</code> (voir <code>Docs/J5_Effets_Choix_Et_Barre.md</code>).</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>Prototype Semaine 1 — <strong>Eliel Poster Studio</strong> · Références : <code>Docs/J4_Variables_Dialogue.md</code> &amp; <code>Docs/J5_Effets_Choix_Et_Barre.md</code> (commit base <code>49eda30</code>). Fonctionne 100 % hors ligne.</p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PALETTE = {
+        "-3": { pct: 0,    label: "Rouge sombre", hex: "#8C0D0D", ue: "(0.55, 0.05, 0.05, 1.0)" },
+        "-2": { pct: 16.7, label: "Rouge",        hex: "#CC1F1A", ue: "(0.80, 0.12, 0.10, 1.0)" },
+        "-1": { pct: 33.3, label: "Rouge clair",  hex: "#EB4D38", ue: "(0.92, 0.30, 0.22, 1.0)" },
+        "0":  { pct: 50,   label: "Jaune",        hex: "#FFCC00", ue: "(1.00, 0.80, 0.00, 1.0)" },
+        "1":  { pct: 66.7, label: "Vert clair",   hex: "#73D14D", ue: "(0.45, 0.82, 0.30, 1.0)" },
+        "2":  { pct: 83.3, label: "Vert",         hex: "#26B840", ue: "(0.15, 0.72, 0.25, 1.0)" },
+        "3":  { pct: 100,  label: "Vert vif",     hex: "#0D942E", ue: "(0.05, 0.58, 0.18, 1.0)" }
+      };
+
+      const state = {
+        tempsHeureJeu: 8.0,
+        argent: 3000,
+        relationAmi: 0,
+        relationMere: 0,
+        bChoixBACReussi: false,
+        bChoixSortie: false
+      };
+
+      let clockTimer = null;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function formatFCFA(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F") + " FCFA";
+      }
+
+      function formatClock(hoursFloat) {
+        const wrapped = ((hoursFloat % 24) + 24) % 24;
+        const h = Math.floor(wrapped);
+        const m = Math.floor((wrapped - h) * 60);
+        return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + " (" + wrapped.toFixed(2) + ")";
+      }
+
+      function announce(text) {
+        document.getElementById("live-msg").textContent = text;
+      }
+
+      function renderColorTable() {
+        const tbody = document.getElementById("color-table-body");
+        tbody.innerHTML = "";
+        for (let r = -3; r <= 3; r++) {
+          const entry = PALETTE[String(r)];
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>" + (r > 0 ? "+" + r : r) + "</strong></td>" +
+            "<td>" + Math.round(entry.pct) + " %</td>" +
+            '<td><span class="swatch" style="background:' + entry.hex + '" aria-hidden="true"></span>' + entry.label + "</td>" +
+            "<td><code>" + entry.ue + "</code></td>";
+          tbody.appendChild(tr);
+        }
+      }
+
+      function render() {
+        const key = String(state.relationAmi);
+        const entry = PALETTE[key];
+        const pctExact = clamp(((state.relationAmi + 3) / 6) * 100, 0, 100);
+        const pctRounded = Math.round(pctExact);
+
+        const fill = document.getElementById("bar-fill");
+        fill.style.width = pctExact + "%";
+        fill.style.backgroundColor = entry.hex;
+
+        const meter = document.getElementById("bar-meter");
+        meter.setAttribute("aria-valuenow", String(state.relationAmi));
+        meter.setAttribute("aria-valuetext", state.relationAmi + " sur -3 à +3 (" + pctRounded + " %, " + entry.label.toLowerCase() + ")");
+
+        document.getElementById("bar-meta").textContent =
+          "Score : " + (state.relationAmi > 0 ? "+" : "") + state.relationAmi +
+          " · " + pctRounded + " % · " + entry.label + " — " + entry.ue;
+
+        document.getElementById("val-time").textContent = formatClock(state.tempsHeureJeu);
+        document.getElementById("val-money").textContent = formatFCFA(state.argent);
+        document.getElementById("val-rel-ami").textContent = (state.relationAmi > 0 ? "+" : "") + state.relationAmi + " / 3";
+        document.getElementById("val-rel-mere").textContent = (state.relationMere > 0 ? "+" : "") + state.relationMere + " / 3";
+        document.getElementById("val-bac").textContent = String(state.bChoixBACReussi);
+        document.getElementById("val-sortie").textContent = String(state.bChoixSortie);
+      }
+
+      function addRelationAmi(delta, note) {
+        const before = state.relationAmi;
+        state.relationAmi = clamp(state.relationAmi + delta, -3, 3);
+        const clampedNote = (state.relationAmi === before) ? " (borne atteinte, clamp -3..+3)" : "";
+        announce(note + " Relation_Ami : " + before + " → " + state.relationAmi + clampedNote + ".");
+        render();
+      }
+
+      document.getElementById("btn-choice-e").addEventListener("click", function () {
+        state.bChoixBACReussi = true;
+        document.getElementById("dialogue-prompt").innerHTML =
+          '<strong>Ami :</strong> « Super ! On fête ça ce soir ! »';
+        addRelationAmi(1, "[E] Choix positif appliqué (bChoixBACReussi = true).");
+      });
+
+      document.getElementById("btn-choice-r").addEventListener("click", function () {
+        document.getElementById("dialogue-prompt").innerHTML =
+          '<strong>Ami :</strong> « OK… sympa l\'ambiance. » <em>(proposition J5 cohérente avec −1 rouge)</em>';
+        addRelationAmi(-1, "[R] Choix blessant appliqué.");
+      });
+
+      document.getElementById("btn-plus").addEventListener("click", function () {
+        addRelationAmi(1, "Debug +1.");
+      });
+
+      document.getElementById("btn-minus").addEventListener("click", function () {
+        addRelationAmi(-1, "Debug −1.");
+      });
+
+      document.getElementById("btn-mere-plus").addEventListener("click", function () {
+        state.relationMere = clamp(state.relationMere + 1, -3, 3);
+        announce("Relation_Mere : " + state.relationMere + ".");
+        render();
+      });
+
+      document.getElementById("btn-mere-minus").addEventListener("click", function () {
+        state.relationMere = clamp(state.relationMere - 1, -3, 3);
+        announce("Relation_Mere : " + state.relationMere + ".");
+        render();
+      });
+
+      document.getElementById("btn-toggle-sortie").addEventListener("click", function () {
+        state.bChoixSortie = !state.bChoixSortie;
+        announce("bChoixSortie = " + state.bChoixSortie + ".");
+        render();
+      });
+
+      document.getElementById("btn-clock-1h").addEventListener("click", function () {
+        state.tempsHeureJeu = (state.tempsHeureJeu + 1.0) % 24;
+        announce("TempsHeureJeu avancé de +1 h : " + formatClock(state.tempsHeureJeu) + ".");
+        render();
+      });
+
+      document.getElementById("btn-clock-toggle").addEventListener("click", function (ev) {
+        if (clockTimer) {
+          clearInterval(clockTimer);
+          clockTimer = null;
+          ev.currentTarget.textContent = "Démarrer horloge (×60 rapide pour test)";
+          announce("Horloge en pause à " + formatClock(state.tempsHeureJeu) + ".");
+        } else {
+          // 1 jour = 2700 s réelles -> 24/2700 h/s ; x60 ici pour visualiser vite
+          clockTimer = setInterval(function () {
+            state.tempsHeureJeu = (state.tempsHeureJeu + (24 / 2700) * 60 * 0.25) % 24;
+            render();
+          }, 250);
+          ev.currentTarget.textContent = "Mettre l'horloge en pause";
+          announce("Horloge lancée en accéléré ×60 (règle réelle : 1 h = 112,5 s).");
+        }
+      });
+
+      document.getElementById("spend-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const input = document.getElementById("spend-amount");
+        const errorEl = document.getElementById("spend-error");
+        const amount = Number(input.value);
+
+        if (input.value.trim() === "" || Number.isNaN(amount) || amount <= 0 || amount > 10000) {
+          errorEl.textContent = "Saisis un montant entier entre 1 et 10 000 FCFA.";
+          errorEl.hidden = false;
+          input.setAttribute("aria-invalid", "true");
+          input.focus();
+          return;
+        }
+
+        if (amount > state.argent) {
+          errorEl.textContent = "TrySpendArgent(" + Math.round(amount) + ") → false (solde insuffisant : " + formatFCFA(state.argent) + ", plancher 0).";
+          errorEl.hidden = false;
+          input.setAttribute("aria-invalid", "true");
+          announce("Dépense refusée : solde insuffisant.");
+          return;
+        }
+
+        errorEl.hidden = true;
+        input.removeAttribute("aria-invalid");
+        state.argent -= Math.round(amount);
+        announce("TrySpendArgent(" + Math.round(amount) + ") → true. Nouveau solde : " + formatFCFA(state.argent) + ".");
+        render();
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        state.tempsHeureJeu = 8.0;
+        state.argent = 3000;
+        state.relationAmi = 0;
+        state.relationMere = 0;
+        state.bChoixBACReussi = false;
+        state.bChoixSortie = false;
+        document.getElementById("spend-error").hidden = true;
+        document.getElementById("dialogue-prompt").innerHTML =
+          '<strong>Ami :</strong> « Alors, tu as trouvé ton nom sur la liste ? »';
+        announce("BP_GameState_S1 réinitialisé : 08:00, 3 000 FCFA, relations à 0 (barre jaune 50 %).");
+        render();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        const tag = (event.target && event.target.tagName) ? event.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (event.ctrlKey || event.altKey || event.metaKey) return;
+        const k = event.key.toLowerCase();
+        if (k === "e") {
+          document.getElementById("btn-choice-e").click();
+        } else if (k === "r") {
+          document.getElementById("btn-choice-r").click();
+        }
+      });
+
+      renderColorTable();
+      render();
+    })();
+  </script>
+</body>
+</html>

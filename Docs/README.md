@@ -1,8 +1,16 @@
 # Dossier `Docs/` — Responsable : Eliel
 
-Déposer ici :
-- Pitch 1 page (J1)
-- Déroulé des 15 premières minutes (J2)
-- 3 fiches PNJ (J3)
-- Spécification des variables temps / argent / relation / choix (J4, avec David)
-- Mini-GDD condensé (3 à 5 pages) et compte rendu de revue (J7)
+*(Fiches techniques gameplay → **David**)*
+
+## Index des livrables (J1 → J5)
+
+| Jour | Document | Responsable | État |
+| --- | --- | --- | --- |
+| J1 | [`J1_Synopsis_Ouverture_Eliel.md`](J1_Synopsis_Ouverture_Eliel.md) | Eliel | Déposé (v0.1) |
+| J1 | [`J1_VERIFICATION_TECHNIQUE.md`](J1_VERIFICATION_TECHNIQUE.md) & [`J1_David_Analyse.md`](J1_David_Analyse.md) | David | Déposé (`EPS_Game` UE 5.9 ouvert sans erreur) |
+| J2 | [`J2_Architecture_Technique.md`](J2_Architecture_Technique.md) | David | Déposé |
+| J3 | [`J3_Interaction_Parler.md`](J3_Interaction_Parler.md) | David | Déposé (`BP_NPC_Base` câblé & placé) |
+| J4 | [`J4_Variables_Dialogue.md`](J4_Variables_Dialogue.md) | David | Mis à jour (audit `49eda30`, formule & couleurs `WBP_RelationBar` §3bis, fix `BranchE → BranchR`) |
+| J5 | [`J5_Effets_Choix_Et_Barre.md`](J5_Effets_Choix_Et_Barre.md) | David & Eliel | Plan prêt (`+1` vert / `−1` rouge, `OnRelationChanged`, tests T1–T6) |
+| J4/J5 | [`J4_J5_Simulateur_RelationBar.html`](J4_J5_Simulateur_RelationBar.html) | David | Simulateur interactif hors ligne (HTML5 / WCAG 2.1 AA) |
+| J7 | Mini-GDD condensé (3 à 5 pages) & compte rendu de revue | Eliel | À produire après J5/J6 |

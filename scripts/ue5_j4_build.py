@@ -105,7 +105,7 @@ set_pin(settrue, "bPromptShown", "true")
 tick = BEL.add_event_override(bp, "ReceiveTick", unreal.IntPoint(0, 500))
 
 
-def make_choice(y, resp_text):
+def make_choice(exec_src_node, exec_src_pin, y, resp_text):
     branch = BEL.create_node_from_reference(graph, "|IfThenElse", unreal.Vector2D(600, y))
     andn = BEL.create_node_from_reference(graph, "KismetMathLibrary.BooleanAND", unreal.Vector2D(550, y + 120))
     vg = BEL.create_node_from_reference(graph, "self.bPromptShown", unreal.Vector2D(300, y + 150))
@@ -115,8 +115,8 @@ def make_choice(y, resp_text):
         pin_connect(vg, "bPromptShown", andn, "B")
     if andn and branch:
         pin_connect(andn, "ReturnValue", branch, "Condition")
-    if tick and branch:
-        pin_connect(tick, "then", branch, "execute")
+    if exec_src_node and branch:
+        pin_connect(exec_src_node, exec_src_pin, branch, "execute")
     if branch and resp:
         pin_connect(branch, "then", resp, "execute")
     sn = BEL.create_node_from_reference(graph, "set self.bPromptShown", unreal.Vector2D(1200, y))
@@ -126,8 +126,12 @@ def make_choice(y, resp_text):
     return branch
 
 
-make_choice(400, "Ami: Super ! On fete ca ce soir !")
-make_choice(800, "Ami: Ca va venir, courage. On attend les resultats ensemble.")
+# Chainage correct : ReceiveTick.then -> BranchE ; BranchE.else -> BranchR
+# (une pin exec 'then' Blueprint ne supporte qu'une seule connexion sortante).
+branch_e = make_choice(tick, "then", 400, "Ami: Super ! On fete ca ce soir !")
+make_choice(branch_e, "else", 800, "Ami: Ca va venir, courage. On attend les resultats ensemble.")
+# Note J5 : si le choix [R] doit infliger Relation_Ami -1 (rouge), adapter aussi le texte
+# de [R] avec Eliel pour qu'il soit clairement blessant/sec.
 
 log("compile NPC -> " + str(BEL.compile_blueprint(bp)))
 ELIB.save_asset("/Game/Gameplay/BP_NPC_Base", only_if_is_dirty=False)
