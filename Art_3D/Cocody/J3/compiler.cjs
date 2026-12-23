@@ -1,0 +1,7 @@
+const {readFileSync,writeFileSync}=require('node:fs')
+const {resolve}=require('node:path')
+const libs=resolve(__dirname,'../../Heros/node_modules')
+const {buildSync}=require(resolve(libs,'esbuild'))
+const bundle=buildSync({absWorkingDir:__dirname,entryPoints:['scene.mjs'],nodePaths:[libs],loader:{'.glb':'binary'},bundle:true,minify:true,write:false,format:'iife',legalComments:'inline'})
+const html=readFileSync(resolve(__dirname,'scene.html'),'utf8')
+writeFileSync(resolve(__dirname,'Cocody-J3.html'),html.replace('/* SCENE */',()=>bundle.outputFiles[0].text.replaceAll('</script','<\\/script')))

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babi Life · Cocody / Maquette J3</title>
+<style>
+*{box-sizing:border-box}body{background:#eeeae1;color:#242c31;font:15px "Segoe UI",sans-serif;margin:0;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,aside,nav,#status,footer{position:fixed}header{inset:26px auto auto 3%;pointer-events:none}b{font-size:11px;letter-spacing:2px}b:before{content:"";display:inline-block;background:linear-gradient(90deg,#ec802d 33%,#fff 33% 66%,#248555 66%);width:24px;height:13px;vertical-align:-2px;margin-right:9px}
+h1{font-size:clamp(25px,3vw,46px);letter-spacing:-1.6px;line-height:1;margin:8px 0}small{font-weight:500;color:#556062}
+aside{right:3%;top:27px;display:flex;gap:8px}button,a{cursor:pointer;font:600 14px "Segoe UI",sans-serif;color:inherit;border:0;text-decoration:none;padding:11px 17px;border-radius:7px;background:#fffdf7}button:hover,a:hover{background:#e6e4dc}button[aria-pressed=true]{background:#1e3438;color:white}
+nav{display:flex;gap:4px;bottom:34px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffdf7;border-radius:11px;padding:5px;box-shadow:0 4px 22px #16211b20}
+nav button:before{content:"";display:inline-block;height:10px;width:10px;border-radius:50%;background:var(--c);margin-right:8px}nav button:first-child:before{display:none}
+footer{bottom:9px;width:100%;text-align:center;color:#50585a;font-size:12px;pointer-events:none}#status{inset:44% 0 auto;text-align:center}
+.pin{position:fixed;top:0;left:0;transform:translate(-50%,calc(-100% - 24px));border-radius:5px;color:white;background:var(--c);padding:6px 12px;box-shadow:0 2px 8px #16211b33;letter-spacing:.2px}
+.pin:hover{background:#15282d}.pin:before,.pin:after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:inherit}
+.pin:before{top:99%;width:2px;height:22px}.pin:after{bottom:-28px;border:2px solid #fffdf0;border-radius:50%;width:8px;height:8px}
+@media(max-width:730px){header{top:16px}aside{top:16px;gap:4px}button,a{font-size:12px;padding:9px}b{font-size:9px}small{font-size:11px}nav{max-width:97%;gap:1px}nav button{padding:9px 6px;font-size:11px}nav button:before{display:none}.pin{padding:4px 6px;font-size:10px}footer{font-size:10px}}
+.offset{transform:translate(-50%,calc(-100% - 62px))}.pin.offset:before{height:60px}.pin.offset:after{bottom:-66px}.detail header{background:#fffdf7ea;padding:11px 15px;border-radius:9px}.detail footer{background:#fffdf7cf;bottom:0;padding:4px 0}.detail h1{font-size:24px}@media(max-width:730px){.detail header{padding:6px}.detail h1{font-size:17px}.detail small{display:none}}</style><body>
+<canvas aria-label="Maquette en trois dimensions du mini-secteur de Cocody"></canvas><div id="pins"></div>
+<header><b>BABI LIFE</b><h1>Cocody</h1><small>Jour 3 · Volumes provisoires</small></header>
+<aside><button id="labels" aria-pressed="true">Repères</button><a href="../Cocody.png" target="_blank" rel="noopener">Plan 2D ↗</a></aside>
+<nav aria-label="Points de vue"></nav>
+<footer>Glisser pour tourner · Molette pour zoomer · Clic droit pour déplacer</footer>
+<div id="status" role="status">Ouverture de la maquette…</div>
+<script>/* SCENE */</script></body></html>

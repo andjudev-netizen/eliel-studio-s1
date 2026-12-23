@@ -1,0 +1,84 @@
+{
+  "unite": "m",
+  "origine": "passage nord",
+  "axes": "Blender X est, Y nord",
+  "points": [
+    {
+      "nom": "Arret nord",
+      "pixel": [
+        1080,
+        384
+      ],
+      "xy": [
+        -4.32,
+        10.92
+      ]
+    },
+    {
+      "nom": "Passage",
+      "pixel": [
+        1104,
+        436
+      ],
+      "xy": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "nom": "Entree campus",
+      "pixel": [
+        1069.0,
+        517.0
+      ],
+      "xy": [
+        -6.3,
+        -17.01
+      ]
+    },
+    {
+      "nom": "Cour",
+      "pixel": [
+        850,
+        682
+      ],
+      "xy": [
+        -45.72,
+        -51.66
+      ]
+    },
+    {
+      "nom": "Residence",
+      "pixel": [
+        1426,
+        502
+      ],
+      "xy": [
+        57.96,
+        -13.86
+      ]
+    },
+    {
+      "nom": "Commerce",
+      "pixel": [
+        1840,
+        882
+      ],
+      "xy": [
+        132.48,
+        -93.66
+      ]
+    },
+    {
+      "nom": "Terrain",
+      "pixel": [
+        860,
+        844
+      ],
+      "xy": [
+        -43.92,
+        -85.68
+      ]
+    }
+  ]
+}
