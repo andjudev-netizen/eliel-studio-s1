@@ -1,18 +1,18 @@
 # J4 — Variables (temps/argent/relation/choix) et dialogue à 2 choix (David)
 
-**Date :** 16/12/2026 (J4) · **Preuves J4 (part David) :** première interaction PNJ locale démontrable (overlap → texte + choix affichés ; réponses E/R câblées, touches à brancher en GUI — voir §3). **Variables (§1) : proposition retirée du projet et du dépôt le 16/12/2026 en attente de validation d'Eliel** — aucun asset de variables n'est intégré.
+**Date :** 16/12/2026 (J4) · **Preuves J4 (part David) :** première interaction PNJ locale démontrable (overlap → texte + choix affichés ; réponses E/R câblées, touches à brancher en GUI — voir §3). **Variables (§1) : `TempsHeureJeu` validée et intégrée le 22/12/2026 (1 jour = 45 min réelles) ; les autres variables restent en proposition en attente de validation d'Eliel (retirées le 16/12).**
 **Entrées des autres :** règles détaillées d'Eliel (J4) et volumes/blockout de Mani (J4) **pas encore déposés** — les règles ci-dessous sont les propositions David **à valider par Eliel** en revue.
 
 ---
 
-## 1. Variables d'état — PROPOSITION EN ATTENTE (non intégrée)
+## 1. Variables d'état — TempsHeureJeu intégrée (validée), autres en attente
 
-> ⚠️ **Retiré le 16/12/2026 :** un `BP_GameState_S1` de test avait été créé et poussé au dépôt ; il a été **supprimé du projet et du dépôt** (assets + GameMode associé + défaut projet restauré) parce qu'**Eliel n'a pas encore validé les règles**. Le tableau ci-dessous reste comme proposition de travail — rien n'est intégré tant qu'Eliel ne valide pas. Le projet continue de démarrer sur le GameMode template d'origine.
+> ⚠️ **Retiré le 16/12/2026, réintégré partiellement le 22/12/2026 :** un premier `BP_GameState_S1` complet avait été créé puis **supprimé du projet et du dépôt** (validation Eliel en attente). Le **22/12/2026, la règle TempsHeureJeu est validée : 1 journée de jeu = 45 minutes réelles** → `BP_GameState_S1` recréé **limité à `TempsHeureJeu`** (défaut 8.0, tick activé) + `BP_GameMode_S1` (GameState réglé, défaut du projet). **Les autres variables (argent/relations/choix) restent en attente de validation d'Eliel : non recréées.**
 
 | Variable | Type | Défaut | Règles proposées (à valider Eliel) | Écrit par | Lu par |
 |---|---|---|---|---|---|
-| `TempsHeureJeu` | Float | 8.0 | Heure fictive du jour ; avance par événements (scènes) plutôt qu'en temps réel en S1 ; bornée 0–24 | Dialogues, quêtes | Dialogues conditionnels, affichage futur |
-| `Argent` | Integer (FCFA) | 500 | Jamais négatif en S1 (plancher 0) ; montants des coûts/effets à quantifier par Eliel | Choix, futur commerce | Dialogues, commerce |
+| `TempsHeureJeu` | Float | 8.0 | **Validée le 22/12/2026 : 1 jour de jeu = 45 min réelles** (24 h / 2700 s ; 1 h de jeu = 112,5 s réelles) ; avance par Tick : `Temps = fmod(Temps + DeltaSeconds × 24/2700, 24)` ; démarre à 8 h | Tick du GameState | Dialogues conditionnels, affichage futur |
+| `Argent` *(en attente)* | Integer (FCFA) | 500 | Proposition non validée : jamais négatif en S1 (plancher 0) ; montants à quantifier par Eliel | Choix, futur commerce | Dialogues, commerce |
 | `Relation_Ami` | Integer | 0 | -3..+3 en S1 ; +1 par choix bienveillant, -1 par choix blessant ; impacte les répliques de retour | Choix de dialogue (J5) | Dialogues (réactions des PNJ) |
 | `Relation_Mere` | Integer | 0 | Idem, pour la mère (scènes 1-3 du synopsis) | Choix de dialogue | Dialogues |
 | `bChoixBACReussi` | Boolean | false | Posé quand le joueur « trouve son nom » (synopsis scène 1) | Interaction liste des admis | Quête d'ouverture |
@@ -21,6 +21,14 @@
 **Écart assumé vs architecture J2 §6 :** les relations sont des variables individuelles par PNJ (`Relation_Ami`, `Relation_Mere`) plutôt qu'une MapNom→int — l'API Python 5.9 ne sait pas créer de type Map par nom, et 2 PNJ suffisent en S1. Migration vers une Map = post-S1 si Eliel valide.
 
 **Accès :** tout Blueprint lit/écrit le GameState via `Get Game State` + Cast `BP_GameState_S1` (ou ses fonctions futures). Aucun système ne stocke d'état en double (règle J2).
+
+### 1bis. Graphe d'avancement du temps (drag GUI, ~3 minutes)
+Les opérateurs `+`/`×` ne se créent pas via l'API Python 5.9 en mode commande (testé : palette, références helpers, nœuds manuels non persistés). Dans `BP_GameState_S1` → EventGraph :
+1. **Event Tick** → exec vers **SET TempsHeureJeu**
+2. **× (float)** : A ← `DeltaSeconds` du Tick ; B ← `0.008888888888888889` (24 ⁄ 2700)
+3. **+ (float)** : A ← GET `TempsHeureJeu` ; B ← sortie du ×
+4. **Fmod** : X ← sortie du + ; Y ← `24`
+5. Sortie Fmod → entrée du SET. Compile → Play : la valeur doit avancer en continu (8 h au départ, +1 h toutes les 112,5 s réelles).
 
 ## 2. Dialogue à 2 choix du PNJ — état câblé (BP_NPC_Base)
 
@@ -48,8 +56,9 @@ Alternative Enhanced Input déjà préparée en coulisses : assets `IA_Interact`
 
 ## 3. Preuve J4 (part David)
 
-- [ ] Variables temps/argent/relation/choix : proposition ci-dessus **en attente de validation d'Eliel** — l'asset de test a été retiré du dépôt le 16/12/2026, rien d'intégré
-- [ ] GameMode projet : inchangé (template) tant que les variables ne sont pas validées
+- [x] `TempsHeureJeu` **validée le 22/12/2026 (1 jour = 45 min réelles)** et intégrée : `BP_GameState_S1` (variable + défaut 8.0 + tick activé) via `BP_GameMode_S1` (défaut du projet)
+- [ ] Graphe d'avancement du temps : drag GUI §1bis ci-dessous (opérateurs +/× non créables en Cmd), puis essai Play (le temps doit avancer de ~1 h de jeu toutes les 112,5 s)
+- [ ] Autres variables (argent/relations/choix) : proposition §1 **en attente de validation d'Eliel** — non intégrées
 - [x] Interaction PNJ : overlap → texte du PNJ + proposition des 2 choix affichés à l'écran (chaîne compilée, connexions vérifiées True)
 - [x] Branches de choix E/R câblées avec réponses et réinitialisation (`bPromptShown=false`)
 - [ ] Branchement final des touches E/R : drag GUI §2 ci-dessus (limite API Python 5.9 documentée), puis essai Play
