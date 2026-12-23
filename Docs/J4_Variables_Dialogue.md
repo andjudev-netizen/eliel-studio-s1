@@ -64,5 +64,26 @@ Alternative Enhanced Input déjà préparée en coulisses : assets `IA_Interact`
 - [ ] Branchement final des touches E/R : drag GUI §2 ci-dessus (limite API Python 5.9 documentée), puis essai Play
 - [ ] Règles chiffrées (§1) : validation d'Eliel attendue en revue ; effets relation +1 sur le GameState = J5
 
+## 3bis. Barre de relation (demande David, 23/12/2026)
+
+Comportement voulu : une barre affiche le score de relation ; **un choix blessant la fait virer au rouge**, et **les bons choix la remplissent progressivement vers le vert**.
+
+| Relation | Remplissage | Couleur |
+|---|---|---|
+| -3 | 0 % | rouge sombre |
+| -2 | ~17 % | rouge |
+| -1 | ~33 % | rouge clair |
+| 0 | 50 % | jaune |
+| +1 | ~67 % | vert clair |
+| +2 | ~83 % | vert |
+| +3 | 100 % | vert vif |
+
+Mis en place par script (`scripts/ue5_j4_bar.py`) : widget `WBP_RelationBar` créé dans `Content/Gameplay/UI/` + composant **WidgetComponent `BarreRelation`** sur `BP_NPC_Base` à z=210 au-dessus de la tête, classe du widget réglée. L'arbre UMG est protégé en Python 5.9 (lecture/écriture refusées — testé) : le contenu se pose en drag GUI.
+
+### Remplissage du widget (drag GUI, ~5 minutes)
+1. Ouvrir `WBP_RelationBar` → onglet **Designer** : glisser une **Progress Bar** (renommer `BarAmi`, positionner en haut) et un **Text Block** au-dessus (« Relation - Ami »).
+2. Onglet **Graph** : **Event Tick** → **Get Game State** → **Cast BP_GameState_S1** → **Get Relation_Ami** → chaîne de **Branch** par palier (-3..+3) : à chaque palier, **Set Percent** sur `BarAmi` (`Espace` du nœud Set Percent : 0 / 0.17 / 0.33 / 0.5 / 0.67 / 0.83 / 1) + **Set Fill Color and Opacity** (rouge-jaune-vert selon le tableau).
+3. Compile → Play : la barre flotte au-dessus du PNJ et se colore dès qu'un choix fait varier `Relation_Ami` (effet des choix branché en J5).
+
 ## 4. Hors périmètre J4
 Widget de dialogue UMG complet, sauvegarde fichier, Cast du joueur sur l'overlap (tout overlap déclenche en v1), volumes de Mani : J5→J6 / post-S1 selon planning.
