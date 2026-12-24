@@ -1,0 +1,13 @@
+Textures et éclairage du campus
+
+Les six ressources de Poly Haven sont distribuées sous licence CC0.
+https://polyhaven.com/license
+
+Bitume et marquages — https://polyhaven.com/a/asphalt_02
+Parvis et dalles — https://polyhaven.com/a/concrete_floor_02
+Enduit des façades — https://polyhaven.com/a/plastered_wall_02
+Écorce — https://polyhaven.com/a/bark_brown_02
+Sol planté — https://polyhaven.com/a/leafy_grass
+Ciel et lumière — https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+Les textures de couleur et de normales ainsi que le ciel HDR sont intégrés à Campus-J4.blend.

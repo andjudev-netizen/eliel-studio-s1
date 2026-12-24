@@ -113,4 +113,4 @@ Le joueur peut passer tout droit. S’il s’arrête, il coupe le moteur. Mariam
 
 **[WAV stéréo, 48 kHz, 16 bits](../UE5_Project/EPS_Game/Content/Audio/J5_Eliel_Ambiances.wav)** pour le montage et **[MP3](../UE5_Project/EPS_Game/Content/Audio/J5_Eliel_Ambiances.mp3)** pour l’écoute. Les cinq sources ont été générées avec Sound, puis ajustées en volume et fondues aux extrémités. La cour reste en fond sous la sonnerie. L’instrumental est une proposition originale.
 
-**Pour la revue** · Consulter la [fiche des règles](J4_Regles_De_Jeu_Eliel.md). Les deux fichiers audio portent le nom `J5_Eliel_Ambiances`.
+**Pour la revue** · Ouvrir [J4_J5_Les_Resultats_Eliel.html](J4_J5_Les_Resultats_Eliel.html) dans un navigateur avec la [fiche des règles](J4_Regles_De_Jeu_Eliel.md) à portée de main. Les deux fichiers audio portent le nom `J5_Eliel_Ambiances`.

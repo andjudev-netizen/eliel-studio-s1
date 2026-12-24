@@ -62,4 +62,4 @@ La réponse R écarte Kader au moment où il demande de l’aide. L’ancien « 
 | Tenter de payer 4 000 FCFA avec 3 000 | Achat refusé. Il reste 3 000 FCFA et le retour est accessible. |
 | Sortir puis, sur un autre essai, rester | Deux fins distinctes. Aucun retrait automatique d’argent ni de point avec maman. |
 
-**À relire avec David** · Ces règles précisent sa [fiche J4](J4_Variables_Dialogue.md) et son [plan J5](J5_Effets_Choix_Et_Barre.md). Les essais dans Unreal restent à faire.
+**À relire avec David** · Ces règles précisent sa [fiche J4](J4_Variables_Dialogue.md) et son [plan J5](J5_Effets_Choix_Et_Barre.md). La [lecture interactive](J4_J5_Les_Resultats_Eliel.html) illustre le scénario. Les essais dans Unreal restent à faire.

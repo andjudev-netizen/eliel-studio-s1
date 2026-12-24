@@ -23,3 +23,14 @@ Le projet Unreal Engine 5 **Third Person** léger est créé dans **`EPS_Game/`*
 2. Enregistrer dans un sous-dossier de `UE5_Project/`.
 3. Appliquer les fichiers de `../Templates/UE5_Config_Leger/` dans `Config/`.
 4. Vérifier l'ouverture et noter les mesures dans `../Docs/J1_VERIFICATION_TECHNIQUE.md`.
+
+## Commandes du héros (version locale du 24/12/2026)
+
+- `Z Q S D` : se déplacer ; souris : regarder
+- `Shift` maintenu : courir (510 cm/s au sol, 560 cm/s en l'air)
+- `Espace` : sauter
+- `Espace` près d'un mur en l'air, ou `Shift` maintenu en l'air près d'un mur : rebond mural
+- `Échap` ou `P` : menu pause (Relations, Carte, Mission, Commandes)
+- `E` / `R` : réponses au dialogue de Kader
+
+Détail du système d'animation et du parkour : [`Docs/J6_Mouvement_Parkour.md`](../Docs/J6_Mouvement_Parkour.md).

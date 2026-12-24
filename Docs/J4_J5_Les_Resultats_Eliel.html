@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les résultats du BAC · Eliel Poster Studio</title>
+<style>
+:root{--ink:#142e40;--green:#006761;--line:#c6d6d3;--quiet:#53686f;--paper:#fafbf8;--wash:#e4f2ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 "Segoe UI",sans-serif}
+.wrapper{max-width:1180px;margin:auto;padding:0 clamp(18px,5vw,64px)}
+header,footer,.row,.labels,dt,dd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--ink);padding:20px 0}
+.brand,.eyebrow,dt,.who{font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--green)}
+.brand{color:var(--ink);letter-spacing:.14em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;padding:0;min-height:44px}
+button:focus-visible{outline:3px solid #007e84;outline-offset:4px}
+button:active{transform:translateY(1px)}
+button:hover{color:var(--green)}
+#reset{font-size:.94rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,32%);gap:clamp(32px,5vw,78px);padding:44px 0}
+.story{min-width:0}
+#title:focus{outline:0}
+h1,h2,p,dl,dd{margin:0}
+h1,h2,.line{font-family:Cambria,Georgia,serif}
+h1{font-size:clamp(2.4rem,4.3vw,3.8rem);letter-spacing:-.04em;line-height:1.03;margin:18px 0 22px;text-wrap:balance}
+h2{font-size:1.5rem;letter-spacing:-.02em}
+#clock{font-weight:600;font-variant-numeric:tabular-nums}
+#text{display:grid;gap:15px}
+.line{font-size:clamp(1.26rem,2vw,1.56rem);line-height:1.27}
+.who{display:block;font-family:"Segoe UI",sans-serif;margin-bottom:4px}
+.note{color:var(--quiet);max-width:55ch}
+.effect{border-left:3px solid var(--green);padding:9px 14px;background:var(--wash);font-weight:600;color:var(--green)}
+#actions{display:grid;gap:10px;margin-top:30px}
+#actions button{display:flex;align-items:center;gap:14px;min-height:55px;text-align:left;line-height:1.35;border:1px solid var(--green);color:var(--green);font-weight:600;padding:13px 18px}
+#actions button:only-child{background:var(--green);color:white;justify-content:center}
+#actions button:hover{background:var(--ink);border-color:var(--ink);color:white}
+kbd{font:700 .94rem Consolas,monospace;border:1px solid;display:inline-grid;place-items:center;min-width:28px;height:28px}
+aside{padding-left:30px;border-left:1px solid var(--line)}
+dl{display:grid;grid-template-columns:auto 1fr;row-gap:8px;margin:17px 0 6px}
+dt{color:var(--quiet);font-size:.73rem}
+dd{justify-content:flex-end;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.track{background:#d9e2dd;height:8px;margin:9px 0 30px}
+#fill{height:100%;background:#ffcc00;width:50%}
+#listen{margin-top:8px}
+#listen button{color:var(--quiet);width:100%;font-size:.95rem;display:flex;align-items:center;text-align:left;gap:14px;padding:7px 6px}
+#listen button[aria-current]{font-weight:700;color:var(--green);background:var(--wash)}
+#listen button:hover{background:#dcebe7;color:var(--ink)}
+#listen button:before{content:attr(data-n);font:normal .86rem Consolas,monospace}
+#listen button:after{margin-left:auto;content:'Écouter';font-size:.81rem;font-weight:600;color:var(--green)}
+#listen button[aria-pressed=true]:after{content:'Arrêter'}
+#listen button[aria-pressed=true]{background:var(--ink);color:white}
+#listen button[aria-pressed=true]:after{color:white}
+audio{width:100%;height:42px;margin-top:10px}
+.small,footer{color:var(--quiet);font-size:.85rem}
+#alert{font-size:.91rem;color:#932715}
+footer{border-top:1px solid var(--line);padding:18px 0 30px}
+@media(max-width:770px){
+ main{grid-template-columns:1fr;gap:26px;padding:26px 0}
+ aside{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
+ header{padding:9px 0}
+ .brand{font-size:.69rem;letter-spacing:.08em}
+ #reset{font-size:.87rem}
+ footer{align-items:flex-start;flex-direction:column}
+ #actions{margin-top:19px}
+}
+</style>
+<div class="wrapper">
+<header><span class="brand">Eliel Poster Studio</span><button id="reset">Recommencer</button></header>
+<main>
+<section class="story" aria-labelledby="title">
+  <div class="row"><span class="eyebrow" id="stage"></span><span id="clock"></span></div>
+  <h1 tabindex="-1" id="title"></h1>
+  <div id="text" aria-live="polite" aria-atomic="true"></div>
+  <div id="actions"></div>
+  <noscript>Activez JavaScript pour parcourir les cinq scènes.</noscript>
+</section>
+<aside aria-label="Suivi de la partie et écoute">
+  <h2>Ma partie</h2>
+  <dl aria-live="polite">
+    <dt>BAC</dt><dd id="bac"></dd>
+    <dt>Argent</dt><dd id="argent"></dd>
+    <dt>Ce soir</dt><dd id="soir"></dd>
+    <dt>Maman</dt><dd>0</dd>
+    <dt>Kader</dt><dd id="score"></dd>
+  </dl>
+  <div class="track" role="meter" aria-label="Relation avec Kader" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="0"><div id="fill"></div></div>
+  <h2>Ambiances</h2>
+  <p class="small">Chaque extrait dure 8 secondes.</p>
+  <div id="listen"></div>
+  <audio id="audio" preload="metadata" controls aria-label="Montage des cinq ambiances" src="../UE5_Project/EPS_Game/Content/Audio/J5_Eliel_Ambiances.mp3"></audio>
+  <p class="small">Montage complet · 40 secondes</p>
+  <p role="alert" id="alert"></p>
+</aside>
+</main>
+<footer><span>Jours 4 et 5 · Lecture interactive des quinze premières minutes</span><span>Textes et sons de travail</span></footer>
+</div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const player=el('audio');
+const lieux=['Cour du lycée','Appel de maman','Rue commerçante','Fête familiale','Chambre'];
+const heures=['14 h 00','14 h 03','14 h 04','14 h 09','18 h 30'];
+const aider='Passe ta convocation. On va regarder à deux.';
+const rejeter='Ah, cherche toi-même, Kader. Moi, j’ai eu !';
+const sortir='J’arrive. Envoyez le point.';
+const rester='Amusez-vous bien. Ce soir, je reste avec maman.';
+const quote=(who,line)=>[who,'« '+line+' »'];
+const ponctuer=texte=>texte.replaceAll('« ','«\u00a0').replace(/ ([?!»])/g,'\u00a0$1');
+const scenes={
+  cour:[0,'Les résultats du BAC',[
+    'Dans la cour du lycée, les élèves se pressent autour des listes. Kader, ton meilleur ami, se hisse sur la pointe des pieds. Puis il te laisse passer.',
+    quote('Kader','Mon vieux, va voir d’abord. Moi-même, j’ai peur de regarder.')
+  ],[['Chercher mon nom sur la liste','liste'],['Demander mon panneau à M. Diabaté','adama']]],
+  adama:[0,'Près du panneau',[
+    quote('Moi','Monsieur Diabaté, pardon, on regarde où pour notre série ?'),
+    quote('Adama','Deuxième panneau, à gauche. Ta série d’abord, ton numéro après. Hé, doucement derrière !')
+  ],[['Chercher mon nom sur la liste','liste']]],
+  liste:[0,'Admis !',[
+    'Ton numéro, ton nom, puis la mention « Admis ». Kader te tape dans la main. Son doigt revient sur la liste. Il froisse le coin de sa convocation.',
+    quote('Kader','Mon frère, tu as eu ! Moi, je vois pas mon numéro… Regarde un peu pour moi.')
+  ],[[aider,'aide','E'],[rejeter,'seul','R']]],
+  aide:[0,'À deux devant la liste',[
+    quote('Moi',aider),'Kader desserre les doigts et te tend la feuille.',quote('Kader','Tiens. Lis doucement, hein.'),
+    'Vous reprenez chaque ligne. Son numéro manque toujours. Il replie sa convocation. Ton téléphone sonne.',
+    ['','Kader +1 · Il t’a laissé regarder avec lui.']
+  ],[['Décrocher','appel']]],
+  seul:[0,'Kader reprend sa place',[
+    quote('Moi',rejeter),quote('Kader','Pardon, pousse un peu alors.'),
+    'Il se glisse devant toi, vérifie seul une dernière fois et replie sa convocation. Son numéro manque toujours. Ton téléphone sonne.',
+    ['','Kader −1 · Il s’est senti repoussé.']
+  ],[['Décrocher','appel']]],
+  appel:[1,'Au bout du fil',[
+    quote('Maman','Allô, mon fils ?'),quote('Moi','Maman…'),quote('Maman','Hé, parle vite !'),quote('Moi','J’ai eu mon BAC !'),
+    quote('Maman','Hééé ! Dieu merci !'),'Elle s’éloigne du téléphone. « Il a eu ! » Puis sa voix revient, tout près.',
+    quote('Maman','Rentre vite, mon fils. Doucement sur la moto, hein.'),quote('Moi','Oui, maman. J’arrive.')
+  ],[['Rejoindre ma moto','route']]],
+  route:[2,'Rentrer à la maison',[
+    'Tu quittes le lycée à moto. Un taxi passe devant le terrain de foot. Un peu plus loin, Mariam te voit arriver et te fait signe depuis sa boutique.'
+  ],[['M’arrêter chez Mariam','mariam'],['Rentrer directement','fete']]],
+  mariam:[2,'Chez Mariam',[
+    'Tu coupes le moteur. Mariam tient la porte de sa glacière ouverte avec le coude.',
+    quote('Mariam','Petit, avec ton sourire là, j’ai même pas besoin de demander. Tu as eu, non ?'),
+    quote('Moi','J’ai eu, tantie !'),quote('Mariam','Bravo, mon petit ! Tu veux de l’eau fraîche ? La petite, c’est deux cents.')
+  ],[['Acheter une bouteille · 200 FCFA','achat'],['Repartir sans acheter','refus']]],
+  achat:[2,'Une bouteille bien fraîche',[
+    quote('Moi','Donne-moi une petite, s’il te plaît.'),quote('Mariam','Tiens, le bachelier !'),['','Achat confirmé · −200 FCFA']
+  ],[['Rentrer à la maison','fete']]],
+  refus:[2,'Maman m’attend',[
+    quote('Moi','Une autre fois, tantie. Maman m’attend.'),'Mariam referme la glacière.',quote('Mariam','Va lui donner son bisou alors !')
+  ],[['Rentrer à la maison','fete']]],
+  manque:[2,'Une prochaine fois',[
+    quote('Moi','Je vais laisser pour aujourd’hui, tantie.'),quote('Mariam','Y a pas de souci. Bonne route !'),['','Solde insuffisant · Aucun débit']
+  ],[['Rentrer à la maison','fete']]],
+  fete:[3,'Le bachelier de la maison',[
+    quote('Maman','Voilà mon bachelier ! Viens ici, toi !'),'Elle te serre contre elle. La musique vient de la cour. Ta voisine t’interpelle.',
+    quote('Clarisse','Hé, quand tu seras à l’université, tu vas encore saluer les gens du quartier ?')
+  ],[['Tantie Clarisse, c’est toi qui vas me coudre ma chemise de rentrée !','rire'],['Comment je vais t’oublier, tantie ? Merci d’être là.','salut']]],
+  rire:[3,'La chemise de rentrée',['Clarisse éclate de rire.',quote('Clarisse','Ah, donc tu as déjà prévu mon travail !')],[['Retrouver maman au salon','photo']]],
+  salut:[3,'Une place à table',['Clarisse décale sa chaise pour te faire une place.',quote('Clarisse','Viens, on t’a gardé une assiette.')],[['Retrouver maman au salon','photo']]],
+  photo:[3,'La photo de famille',[
+    'Dans le salon, la musique de la cour se fait plus discrète. Maman s’arrête devant la photo de famille.',
+    quote('Maman','Ton papa va être content. Depuis ce matin, c’est lui qui me demande l’heure.'),
+    quote('Moi','Tu vas voir, il va d’abord me demander quelle université j’ai choisie !')
+  ],[['Quelques heures plus tard…','soir']]],
+  soir:[4,'On sort ce soir ou bien ?',[
+    'Le soleil se couche. Sur ton lit, tu regardes les messages du groupe.',
+    quote('Kader','On sort ce soir ou bien ? On ne va pas laisser passer le BAC comme ça !'),
+    quote('Willy','Je gère la sortie et la voiture. Dites-moi qui vient.'),
+    'À la porte, maman te demande si tu sors. Tu lui montres ton téléphone. « Les gars veulent qu’on fête un peu. » Elle hésite.',
+    quote('Maman','Garde ton téléphone allumé, hein. Ton papa n’est toujours pas rentré. Je vais encore l’appeler.')
+  ],[['Sortir avec mes amis','sortir'],['Rester avec maman','rester']]],
+  sortir:[4,'Ce soir, je sors',[quote('Message envoyé',sortir),'Willy organise le trajet en voiture. Ta moto reste à la maison.',['','Fin des quinze premières minutes.']],[['Rejouer depuis le lycée','cour']]],
+  rester:[4,'Ce soir, je reste',[quote('Message envoyé',rester),'Tu poses ton téléphone et rejoins maman au salon.',['','Fin des quinze premières minutes.']],[['Rejouer depuis le lycée','cour']]]
+};
+let partie;
+function recommencer(focus=true){
+  partie={scene:'cour',bac:false,kader:0,argent:3000,sortie:null};
+  stopExtrait();
+  player.currentTime=0;
+  afficher(focus);
+}
+function choisir(suivant){
+  if(suivant==='cour') return recommencer();
+  if(!scenes[partie.scene][3].some(c=>c[1]===suivant))return;
+  if(suivant==='liste') partie.bac=true;
+  if(suivant==='aide'||suivant==='seul'){
+    partie.kader=Math.min(3,Math.max(-3,partie.kader+(suivant==='aide'?1:-1)));
+  }
+  if(suivant==='achat'){
+    if(partie.argent>=200)partie.argent-=200;
+    else suivant='manque';
+  }
+  if(suivant==='sortir'||suivant==='rester')partie.sortie=suivant==='sortir';
+  if(extrait!==null && scenes[suivant][0]!==scenes[partie.scene][0])stopExtrait();
+  partie.scene=suivant;
+  afficher(true);
+}
+function afficher(focus){
+  const {scene,kader,argent,bac,sortie}=partie;
+  const [i,titre,texte,actions]=scenes[scene];
+  el('stage').textContent='0'+(i+1)+' / '+lieux[i];
+  el('clock').textContent=heures[i];
+  el('title').textContent=titre;
+  el('text').replaceChildren();
+  for(const ligne of texte){
+    const p=document.createElement('p');
+    if(typeof ligne==='string'){
+      p.className='note'; p.textContent=ponctuer(ligne);
+    }else{
+      const [qui,mots]=ligne;
+      p.className=qui?'line':'effect';
+      if(qui){
+        const span=document.createElement('span');
+        span.className='who'; span.textContent=qui;
+        p.append(span);
+      }
+      p.append(ponctuer(mots));
+    }
+    el('text').append(p);
+  }
+  el('actions').replaceChildren();
+  for(const [libelle,cible,touche] of actions){
+    const b=document.createElement('button');
+    if(touche){
+      const k=document.createElement('kbd'); k.textContent=touche; b.append(k);
+      b.setAttribute('aria-keyshortcuts',touche);
+    }
+    b.append(ponctuer(libelle));
+    b.onclick=()=>{if(partie.scene===scene)choisir(cible)};
+    el('actions').append(b);
+  }
+  el('bac').textContent=bac?'Admis':'À vérifier';
+  el('argent').textContent=argent.toLocaleString('fr-FR')+' FCFA';
+  el('soir').textContent=sortie===null?'En attente':sortie?'Avec mes amis':'À la maison';
+  const pct=Math.round((kader+3)*100/6);
+  el('score').textContent=(kader>0?'+':'')+String(kader).replace('-','−')+'  ·  '+pct+' %';
+  el('fill').style.width=pct+'%';
+  el('fill').style.backgroundColor=kader>0?'#73d14d':kader<0?'#eb4d38':'#fc0';
+  el('fill').parentNode.setAttribute('aria-valuenow',kader);
+  [...el('listen').children].forEach((b,n)=>{
+    if(n===i)b.setAttribute('aria-current','step');
+    else b.removeAttribute('aria-current');
+  });
+  if(focus){
+    el('title').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+el('reset').onclick=()=>recommencer();
+let toucheEnAttente=null;
+document.addEventListener('keydown',e=>{
+  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||partie.scene!=='liste')return;
+  const reponse=scenes.liste[3].find(a=>a[2]===e.key.toUpperCase());
+  if(!reponse)return;
+  e.preventDefault();
+  if(!toucheEnAttente){
+    const enCours=partie;
+    requestAnimationFrame(()=>{
+      if(partie===enCours && partie.scene==='liste')choisir(toucheEnAttente);
+      toucheEnAttente=null;
+    });
+  }
+  // Si les deux touches arrivent dans la même image, E a priorité.
+  if(!toucheEnAttente||reponse[2]==='E')toucheEnAttente=reponse[1];
+});
+
+// Les cinq repères utilisent le même montage. Les contrôles natifs permettent l’écoute suivie.
+let extrait=null,frame;
+function terminer(){
+  cancelAnimationFrame(frame);
+  extrait=null;
+  for(const b of el('listen').children)b.setAttribute('aria-pressed','false');
+}
+function stopExtrait(){
+  terminer();
+  player.pause();
+}
+function surveiller(){
+  if(extrait===null)return;
+  if(player.currentTime>=(extrait+1)*8-.025||player.ended){
+    stopExtrait();return;
+  }
+  frame=requestAnimationFrame(surveiller);
+}
+function erreurSon(){
+  stopExtrait();
+  el('alert').textContent='Le montage audio est indisponible. La lecture du scénario reste possible.';
+}
+player.addEventListener('pause',()=>{if(player.paused)terminer()});
+player.addEventListener('error',erreurSon);
+player.addEventListener('timeupdate',()=>{
+  if(extrait!==null && player.currentTime>=(extrait+1)*8)stopExtrait();
+});
+player.addEventListener('seeking',()=>{
+  if(extrait!==null && Math.abs(player.currentTime-extrait*8)>.1)terminer();
+});
+lieux.forEach((nom,i)=>{
+  const b=document.createElement('button');
+  b.dataset.n='0'+(i+1);
+  b.textContent=nom;
+  b.setAttribute('aria-pressed','false');
+  b.onclick=async()=>{
+    const arreter=extrait===i;
+    stopExtrait();
+    if(arreter)return;
+    el('alert').textContent='';
+    extrait=i;
+    b.setAttribute('aria-pressed','true');
+    try{
+      player.currentTime=i*8;
+      await player.play();
+      if(extrait===i)surveiller();
+    }catch(e){if(e.name!=='AbortError')erreurSon()}
+  };
+  el('listen').append(b);
+});
+recommencer(false);
+if(player.error)erreurSon();
+</script>
+</html>
