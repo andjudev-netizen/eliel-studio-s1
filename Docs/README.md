@@ -16,6 +16,8 @@
 | J5 | [`J5_Effets_Choix_Et_Barre.md`](J5_Effets_Choix_Et_Barre.md) | David & Eliel | Plan prêt (`+1` vert / `−1` rouge, `OnRelationChanged`, tests T1–T6) |
 | J4/J5 | [Les résultats du BAC](J4_J5_Les_Resultats_Eliel.html) | Eliel | Lecture interactive hors ligne avec choix et écoute par scène |
 | J4/J5 | [`J4_J5_Simulateur_RelationBar.html`](J4_J5_Simulateur_RelationBar.html) | David | Simulateur interactif hors ligne (HTML5 / WCAG 2.1 AA) |
+| J5/J6 | [`J5_Preuves_Locales_Cocody.md`](J5_Preuves_Locales_Cocody.md) | Mani & David | Vérifié en PIE : parcours à pied vers Kader, dialogue E/R local, éclairage léger |
+| J6 | [`J6_Mouvement_Parkour.md`](J6_Mouvement_Parkour.md) | Intégration jeu | Course, saut, rebond mural et animations validés en PIE |
 | J7 | Mini-GDD condensé (3 à 5 pages) & compte rendu de revue | Eliel | À produire après J5/J6 |
 
 ## Essayer la proposition d’Eliel
