@@ -332,5 +332,28 @@ def export_glb():
 
 export_glb()
 S.camera = cam_hero
+
+# Vue d'ouverture du fichier : sans ce réglage, le clip du viewport (1 000 m par défaut)
+# coupe toute la carte qui s'étend sur 12 000 m et l'écran paraît vide.
+def setup_viewports():
+    vrot = cam_hero.rotation_euler.to_quaternion()
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            if area.type != 'VIEW_3D':
+                continue
+            for sp in area.spaces:
+                if sp.type != 'VIEW_3D':
+                    continue
+                sp.clip_start = 10.0
+                sp.clip_end = 200000.0
+                sp.region_3d.view_location = (-100.0, 100.0, 200.0)
+                sp.region_3d.view_distance = 30000.0
+                sp.region_3d.view_rotation = vrot
+                sp.region_3d.view_perspective = 'PERSP'
+                sp.shading.type = 'MATERIAL'
+                sp.overlay.show_overlays = False
+    print('VIEWPORT_OUVERTURE_OK')
+
+setup_viewports()
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / 'Koleva_V7.blend'), compress=True)
 print('KOLEVA_V7_OK')

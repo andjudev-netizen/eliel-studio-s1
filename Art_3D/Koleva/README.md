@@ -7,6 +7,12 @@ de côte doré, titre 3D, boussole, épingle de repère et légende des mesures.
 
 > **Aucun HTML.** Livrable Blender : `Koleva_V7.blend` + export `Koleva_V7.glb`.
 
+> **À l'ouverture :** la vue 3D est enregistrée sur la maquette entière (vue Matériau,
+> clip 200 km, distance de vue 30 km). Si le fichier était déjà ouvert dans Blender avant
+> le correctif de cadrage, le recharger avec **Fichier > Rouvrir** (ou le fermer puis le
+> rouvrir). Dans l'ancien état, le viewport par défaut (clip 1 km) masquait les objets
+> situés à 12 km : le fichier n'était pas vide pour autant (24 objets présents).
+
 ## Aperçus
 
 | Vue de relief | Plan V7 |
