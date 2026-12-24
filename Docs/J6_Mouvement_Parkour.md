@@ -3,7 +3,7 @@
 **Date :** 24/12/2026  
 **Référence :** `yahyaTube_pindown.io_1798063944.mp4` (60 s, 720×720, 30 i/s)  
 **Assets touchés :** `UE5_Project/EPS_Game/Content/Gameplay/Cocody/BP_Heros.uasset`  
-**État :** intégré, compilé et sauvegardé — modifications encore locales (pas encore commitées au moment de la rédaction)
+**État :** intégré, compilé, sauvegardé et poussé sur `origin/main`.
 
 ## 1. Ce que montre la vidéo
 
