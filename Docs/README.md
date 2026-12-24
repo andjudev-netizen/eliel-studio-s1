@@ -2,7 +2,7 @@
 
 *(Fiches techniques gameplay → **David**)*
 
-## Index des livrables (J1 → J5)
+## Index des livrables (J1 → J7)
 
 | Jour | Document | Responsable | État |
 | --- | --- | --- | --- |
@@ -19,6 +19,7 @@
 | J5/J6 | [`J5_Preuves_Locales_Cocody.md`](J5_Preuves_Locales_Cocody.md) | Mani & David | Vérifié en PIE : parcours à pied vers Kader, dialogue E/R local, éclairage léger |
 | J6 | [`J6_Mouvement_Parkour.md`](J6_Mouvement_Parkour.md) | Intégration jeu | Course, saut, rebond mural et animations validés en PIE |
 | J6 | [`J6_Lycee_Moderne.md`](J6_Lycee_Moderne.md) | Art 3D & intégration | Scène Blender réelle (portail, lycée, 6 maisons, cour arborée), GLB importé et placé dans Cocody, marche testée en PIE |
+| J7 | [`J7_Koleva_V7.md`](J7_Koleva_V7.md) | Art 3D | Nouvelle carte Kôléva V7 : relief Blender 3D, silhouette conservée, 8 terrasses, mesures et recherche pour la V8 |
 | J7 | Mini-GDD condensé (3 à 5 pages) & compte rendu de revue | Eliel | À produire après J5/J6 |
 
 ## Essayer la proposition d’Eliel

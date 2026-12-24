@@ -1,0 +1,20 @@
+{
+  "pixels_carte": [
+    1536,
+    1024
+  ],
+  "cadre_px": [
+    17,
+    88,
+    1501,
+    894
+  ],
+  "echelle_m_par_pixel": 8.0,
+  "emprise_m": [
+    12008.0,
+    7152.0
+  ],
+  "surface_terres_km2": 49.251648,
+  "longueur_cote_km": 74.89059153461456,
+  "hauteur_max_m": 750.0
+}
